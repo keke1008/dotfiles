@@ -46,8 +46,9 @@ Column {
                     spacing: Spacing.md
 
                     Image {
-                        width: FontSize.sm
-                        height: FontSize.sm
+                        Layout.preferredWidth: FontSize.sm
+                        Layout.preferredHeight: FontSize.sm
+                        sourceSize: Qt.size(width, height)
                         source: root.entry.icon
                         fillMode: Image.PreserveAspectCrop
                     }

@@ -19,8 +19,7 @@ Item {
 
     RoundedEffect {
         FallbackImage {
-            width: root.width
-            height: root.height
+            size: root.width
             source: root.player.trackArtUrl
 
             fallback: Typography {

@@ -32,8 +32,7 @@ Column {
                 spacing: Spacing.md
 
                 FallbackImage {
-                    width: 24
-                    height: 24
+                    size: 24
                     source: root.menuItem.icon
                 }
 
