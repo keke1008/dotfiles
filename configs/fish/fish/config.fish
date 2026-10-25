@@ -61,7 +61,7 @@ if type -q mise
 end
 
 if type -q direnv
-    eval (direnv hook fish)
+    direnv hook fish | source
 end
 
 if type -q fzf
