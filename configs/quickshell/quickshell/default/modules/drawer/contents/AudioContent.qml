@@ -1,12 +1,11 @@
 import QtQuick
+import QtQuick.Layouts
 
 import qs.configs
 import qs.states
 import qs.modules.drawer.parts
 
-Column {
-    id: root
-
+ColumnLayout {
     spacing: Spacing.lg
 
     MusicPlayerCard {}

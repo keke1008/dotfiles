@@ -1,55 +1,32 @@
 import QtQuick
 import QtQuick.Layouts
-import Quickshell
 
 import qs.components
 import qs.configs
 import qs.states
 
 Card {
-    width: parent.width
+    title: "Bluetooth"
+    trailing: IconButton {
+        disabled: !BluetoothState.enabled
+        onClicked: {
+            BluetoothState.toggleEnabled();
+        }
+
+        glyph: BluetoothState.enabled ? "󰂯" : "󰂲"
+    }
 
     Column {
         width: parent.width
-        spacing: Spacing.md
-
-        Item {
-            width: parent.width
-            height: childrenRect.height
-
-            TextPadding {
-                Typography {
-                    text: "Bluetooth"
-                    color: Colors.foreground0
-                    fontSize: FontSize.md
-                }
-            }
-
-            IconButton {
-                anchors.right: parent.right
-                disabled: !BluetoothState.enabled
-                onClicked: {
-                    BluetoothState.toggleEnabled();
-                }
-
-                glyph: BluetoothState.enabled ? "󰂯" : "󰂲"
-            }
-        }
-
-        HorizontalDivider {}
+        spacing: Spacing.sm
 
         Repeater {
-            id: repeater
-            model: ScriptModel {
-                values: BluetoothState.devices ?? []
-                objectProp: "address"
-            }
+            model: BluetoothState.devices
 
             ClickableArea {
-                id: device
                 required property var modelData
 
-                width: parent.parent.width
+                width: parent.width
                 height: childrenRect.height
                 radius: Radius.md
 

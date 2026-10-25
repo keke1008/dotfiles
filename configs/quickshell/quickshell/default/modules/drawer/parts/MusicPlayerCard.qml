@@ -5,7 +5,7 @@ import qs.configs
 import qs.states
 
 Card {
-    width: parent.parent.width
+    title: "Player"
     visible: MusicPlayerState.players.values.length >= 1
 
     Tracker {
@@ -16,36 +16,14 @@ Card {
         width: parent.width
         spacing: Spacing.md
 
-        TextPadding {
-            Typography {
-                text: "Player"
-                fontSize: FontSize.md
-            }
-        }
+        Repeater {
+            model: MusicPlayerState.players
 
-        HorizontalDivider {}
+            MusicPlayerControl {
+                required property var modelData
 
-        Padding {
-            width: parent.width
-            verticalPadding: 0
-
-            Column {
                 width: parent.width
-                spacing: Spacing.md
-
-                Repeater {
-                    model: MusicPlayerState.players
-
-                    Padding {
-                        width: parent.width
-                        required property var modelData
-
-                        MusicPlayerControl {
-                            width: parent.width
-                            player: modelData
-                        }
-                    }
-                }
+                player: modelData
             }
         }
     }

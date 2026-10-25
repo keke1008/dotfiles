@@ -6,55 +6,28 @@ import qs.configs
 import qs.states
 
 Card {
-    id: root
-    width: parent.width
+    title: "Memory"
+    trailing: TextPadding {
+        Typography {
+            text: `${MemoryState.usedGiB.toFixed(2)} / ${MemoryState.totalGiB.toFixed(2)} GiB`
+        }
+    }
 
     Tracker {
         refCounter: MemoryState.refCounter
     }
 
-    Column {
+    RowLayout {
         width: parent.width
-        spacing: Spacing.sm
+        spacing: Spacing.lg
 
-        Item {
-            width: parent.width
-            height: childrenRect.height
-
-            TextPadding {
-                Typography {
-                    text: "Memory"
-                    fontSize: FontSize.md
-                }
-            }
-
-            TextPadding {
-                anchors.right: parent.right
-
-                Typography {
-                    text: `${MemoryState.usedGiB.toFixed(2)} / ${MemoryState.totalGiB.toFixed(2)} GiB`
-                }
-            }
+        Typography {
+            text: `${(MemoryState.usage * 100).toFixed(1)}%`
         }
 
-        HorizontalDivider {}
-
-        Padding {
-            width: parent.width
-
-            RowLayout {
-                width: parent.width
-                spacing: Spacing.lg
-
-                Typography {
-                    text: `${(MemoryState.usage * 100).toFixed(1)}%`
-                }
-
-                Meter {
-                    value: MemoryState.usage
-                    fillColor: Colors.forUsage(MemoryState.usage)
-                }
-            }
+        Meter {
+            value: MemoryState.usage
+            fillColor: Colors.forUsage(MemoryState.usage)
         }
     }
 }

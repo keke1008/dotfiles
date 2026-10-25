@@ -6,7 +6,6 @@ import qs.states
 
 Column {
     spacing: Spacing.lg
-    width: parent.width
 
     Button {
         width: parent.width

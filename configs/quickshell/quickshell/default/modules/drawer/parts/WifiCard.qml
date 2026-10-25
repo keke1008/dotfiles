@@ -1,54 +1,32 @@
 import QtQuick
 import QtQuick.Layouts
-import Quickshell
 
 import qs.components
 import qs.configs
 import qs.states
 
 Card {
-    width: parent.width
-
-    ColumnLayout {
-        implicitWidth: parent.width
-
-        RowLayout {
-            Layout.fillWidth: true
-
-            TextPadding {
-                Typography {
-                    text: "Wi-Fi"
-                    fontSize: FontSize.md
-                }
-            }
-
-            Item {
-                Layout.fillWidth: true
-            }
-
-            IconButton {
-                disabled: !WifiState.enabled
-                onClicked: {
-                    WifiState.toggleEnabled();
-                }
-
-                glyph: WifiState.enabled ? "󰤥" : "󰤯"
-            }
+    title: "Wi-Fi"
+    trailing: IconButton {
+        disabled: !WifiState.enabled
+        onClicked: {
+            WifiState.toggleEnabled();
         }
 
-        HorizontalDivider {}
+        glyph: WifiState.enabled ? "󰤥" : "󰤯"
+    }
+
+    Column {
+        width: parent.width
+        spacing: Spacing.sm
 
         Repeater {
-            implicitWidth: parent.width
-            model: ScriptModel {
-                values: WifiState.networks
-                objectProp: "name"
-            }
+            model: WifiState.networks
 
             ClickableArea {
                 required property var modelData
 
-                Layout.fillWidth: true
+                width: parent.width
                 radius: Radius.md
                 active: modelData.connectable
                 onClicked: {

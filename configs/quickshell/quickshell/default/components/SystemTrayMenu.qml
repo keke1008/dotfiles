@@ -72,6 +72,7 @@ Column {
 
     Loader {
         active: root.menuItem.hasMenu && root.__opened
+        width: parent.width
         height: this.item?.implicitHeight ?? 0
 
         sourceComponent: SystemTrayMenuEntryList {
@@ -79,8 +80,6 @@ Column {
                 id: menuEntries
                 menu: root.menuItem.menu
             }
-
-            width: parent.parent.width
             entries: menuEntries.children
         }
     }

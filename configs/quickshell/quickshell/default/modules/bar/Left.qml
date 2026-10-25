@@ -13,10 +13,7 @@ Row {
     spacing: Spacing.sm
 
     Repeater {
-        model: ScriptModel {
-            values: I3State.workspaces
-            objectProp: "number"
-        }
+        model: I3State.workspaces
 
         IconButton {
             required property var modelData

@@ -5,95 +5,66 @@ import qs.configs
 import qs.states
 
 Card {
-    id: root
-    width: parent.width
+    title: "CPU"
+    trailing: TextPadding {
+        Typography {
+            text: Math.ceil(CpuState.cpuUsage * 100) + "%"
+        }
+    }
 
     Tracker {
         refCounter: CpuState.refCounter
     }
 
-    Column {
-        width: parent.width
-        spacing: Spacing.sm
+    Grid {
+        id: grid
 
-        Item {
-            width: parent.width
-            height: childrenRect.height
+        readonly property real cellSize: 32
+        readonly property real cellBorderWidth: 1
+        readonly property real minSpacing: 6
 
-            TextPadding {
-                Typography {
-                    text: "CPU"
-                    fontSize: FontSize.md
-                }
-            }
-
-            TextPadding {
-                anchors.right: parent.right
-
-                Typography {
-                    text: Math.ceil(CpuState.cpuUsage * 100) + "%"
-                }
-            }
+        columns: {
+            const totalCellWidth = cellSize + cellBorderWidth * 2;
+            return Math.floor((parent.width + minSpacing) / (totalCellWidth + minSpacing));
         }
+        rowSpacing: {
+            const totalCellWidth = cellSize + cellBorderWidth * 2;
+            return (parent.width - columns * totalCellWidth) / (columns - 1);
+        }
+        columnSpacing: rowSpacing
 
-        HorizontalDivider {}
+        Repeater {
+            model: CpuState.cpuUsages
 
-        Padding {
-            width: parent.width
-            padding: Spacing.md
+            Rectangle {
 
-            Grid {
-                id: grid
+                required property var modelData
 
-                readonly property real cellSize: 32
-                readonly property real cellBorderWidth: 1
-                readonly property real minSpacing: 6
+                width: grid.cellSize + grid.cellBorderWidth * 2
+                height: grid.cellSize + grid.cellBorderWidth * 2
 
-                columns: {
-                    const totalCellWidth = cellSize + cellBorderWidth * 2;
-                    return Math.floor((parent.width + minSpacing) / (totalCellWidth + minSpacing));
-                }
-                rowSpacing: {
-                    const totalCellWidth = cellSize + cellBorderWidth * 2;
-                    return (parent.width - columns * totalCellWidth) / (columns - 1);
-                }
-                columnSpacing: rowSpacing
+                border.width: grid.cellBorderWidth
+                border.color: Colors.border
+                radius: Radius.sm + grid.cellBorderWidth
 
-                Repeater {
-                    model: CpuState.cpuUsages
+                color: Colors.background1
 
-                    Rectangle {
-                        id: cell
+                Rectangle {
+                    width: grid.cellSize
+                    height: grid.cellSize * Math.min(modelData.usage, 1)
+                    anchors {
+                        bottom: parent.bottom
+                        bottomMargin: grid.cellBorderWidth
+                        horizontalCenter: parent.horizontalCenter
+                    }
+                    radius: Radius.sm
 
-                        required property var modelData
+                    color: Colors.forUsage(modelData.usage)
 
-                        width: grid.cellSize + grid.cellBorderWidth * 2
-                        height: grid.cellSize + grid.cellBorderWidth * 2
-
-                        border.width: grid.cellBorderWidth
-                        border.color: Colors.border
-                        radius: Radius.sm + grid.cellBorderWidth
-
-                        color: Colors.background1
-
-                        Rectangle {
-                            width: grid.cellSize
-                            height: grid.cellSize * Math.min(modelData.usage, 1)
-                            anchors {
-                                bottom: parent.bottom
-                                bottomMargin: grid.cellBorderWidth
-                                horizontalCenter: parent.horizontalCenter
-                            }
-                            radius: Radius.sm
-
-                            color: Colors.forUsage(modelData.usage)
-
-                            Behavior on height {
-                                NumberAnimation {
-                                    duration: AnimationDuration.normal
-                                    easing.type: Easing.InOutQuad
-                                }
-                            }
+                    Behavior on height {
+                        NumberAnimation {
+                            duration: AnimationDuration.normal
+                            easing.type: Easing.InOutQuad
                         }
                     }
                 }

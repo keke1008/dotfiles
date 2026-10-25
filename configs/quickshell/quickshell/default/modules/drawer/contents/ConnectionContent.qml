@@ -1,12 +1,10 @@
 import QtQuick
+import QtQuick.Layouts
 
-import qs.components
 import qs.configs
-import qs.states
 import qs.modules.drawer.parts
 
-Column {
-    id: root
+ColumnLayout {
     spacing: Spacing.lg
 
     WifiCard {}

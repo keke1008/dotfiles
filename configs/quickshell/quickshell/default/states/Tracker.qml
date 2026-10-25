@@ -1,10 +1,7 @@
 import QtQuick
 
-
-Item {
+QtObject {
     id: root
-
-    visible: false
 
     required property RefCounter refCounter
 
