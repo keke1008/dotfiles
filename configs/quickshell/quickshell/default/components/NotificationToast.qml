@@ -70,6 +70,7 @@ ClickableArea {
             Component {
                 id: bodyExpanded
                 NotificationToastBodyExpanded {
+                    width: parent.width
                     notification: root.notification
                 }
             }

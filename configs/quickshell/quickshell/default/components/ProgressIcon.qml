@@ -13,7 +13,7 @@ Typography {
 
     Timer {
         repeat: true
-        running: true
+        running: root.visible
         interval: 100
         onTriggered: {
             root.__currentIconIndex = (root.__currentIconIndex + 1) % root.__icons.length;

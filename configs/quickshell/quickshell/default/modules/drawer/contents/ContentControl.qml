@@ -14,7 +14,7 @@ Item {
 
         IconButton {
             onClicked: {
-                ApplicationState.toggleShowDrawer();
+                ApplicationState.hideDrawer();
             }
 
             glyph: ""

@@ -45,31 +45,50 @@ Card {
                 objectProp: "name"
             }
 
-            RowLayout {
+            ClickableArea {
+                required property var modelData
+
                 Layout.fillWidth: true
-                spacing: Spacing.sm
+                radius: Radius.md
+                active: modelData.connectable
+                onClicked: {
+                    WifiState.toggleConnection(modelData.name);
+                }
 
-                TextPadding {
-                    square: true
-                    Typography {
-                        text: modelData.state === "Connected" ? "" : ""
-                        color: Colors.primary
+                RowLayout {
+                    width: parent.width
+                    spacing: Spacing.sm
+
+                    TextPadding {
+                        square: true
+                        visible: !modelData.stateChanging
+                        Typography {
+                            text: modelData.state === "Connected" ? "" : ""
+                            color: Colors.primary
+                        }
                     }
-                }
 
-                TextPadding {
-                    Typography {
-                        text: modelData.name
+                    TextPadding {
+                        square: true
+                        visible: modelData.stateChanging
+                        ProgressIcon {}
                     }
-                }
 
-                Item {
-                    Layout.fillWidth: true
-                }
+                    TextPadding {
+                        Typography {
+                            text: modelData.name
+                            color: modelData.connectable ? Colors.foreground0 : Colors.disabled
+                        }
+                    }
 
-                TextPadding {
-                    Typography {
-                        text: Math.ceil(modelData.strength * 100) + "%"
+                    Item {
+                        Layout.fillWidth: true
+                    }
+
+                    TextPadding {
+                        Typography {
+                            text: Math.ceil(modelData.strength * 100) + "%"
+                        }
                     }
                 }
             }

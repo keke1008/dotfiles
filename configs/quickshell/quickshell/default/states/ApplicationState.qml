@@ -41,12 +41,8 @@ Singleton {
         props.showDrawer = false;
     }
 
-    function toggleShowDrawer() {
-        if (props.showDrawer) {
-            root.__hideDrawer();
-        } else {
-            root.__showDrawer();
-        }
+    function hideDrawer() {
+        root.__hideDrawer();
     }
 
     function toggleFocusDrawer() {

@@ -20,12 +20,31 @@ Singleton {
         model.insert(0, notification);
     }
 
-    function __remove(model, notificationId) {
+    function __indexOf(model, notificationId) {
         for (let i = 0; i < model.count; i++) {
             if (model.get(i).id === notificationId) {
-                model.remove(i);
-                return;
+                return i;
             }
+        }
+        return -1;
+    }
+
+    function __remove(model, notificationId) {
+        const index = root.__indexOf(model, notificationId);
+        if (index !== -1) {
+            model.remove(index);
+        }
+    }
+
+    function __hideToastAt(index) {
+        const toast = transientNotificationsModel.get(index);
+        const notificationId = toast.id;
+        const isTransient = toast.transient;
+        transientNotificationsModel.remove(index);
+
+        // Transient notifications are not kept in history, so stop tracking them once the toast is gone.
+        if (isTransient) {
+            root.__findTracked(notificationId)?.expire();
         }
     }
 
@@ -45,7 +64,7 @@ Singleton {
             const now = Date.now();
             for (let i = transientNotificationsModel.count - 1; i >= 0; i--) {
                 if (transientNotificationsModel.get(i).expireAtMs <= now) {
-                    transientNotificationsModel.remove(i);
+                    root.__hideToastAt(i);
                 }
             }
         }
@@ -81,7 +100,9 @@ Singleton {
 
             const dto = root.__toDto(n, Date.now());
             root.__upsert(transientNotificationsModel, dto);
-            root.__upsert(persistentNotificationsModel, dto);
+            if (!n.transient) {
+                root.__upsert(persistentNotificationsModel, dto);
+            }
         }
     }
 
@@ -109,7 +130,10 @@ Singleton {
     }
 
     function hideNotification(notificationId) {
-        root.__remove(transientNotificationsModel, notificationId);
+        const index = root.__indexOf(transientNotificationsModel, notificationId);
+        if (index !== -1) {
+            root.__hideToastAt(index);
+        }
     }
 
     function dismissNotification(notificationId) {
@@ -146,6 +170,7 @@ Singleton {
             summary: n.summary,
             body: n.body,
             expireAtMs: expireAtMs,
+            transient: n.transient,
             actions: n.actions.filter(a => a.identifier !== "default").map(a => root.__toActionDto(n, a)),
             defaultAction: defaultAction
         };

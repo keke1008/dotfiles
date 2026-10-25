@@ -5,12 +5,14 @@ import qs.states
 import qs.configs
 
 Column {
+    id: root
+
     required property var notification
 
     spacing: Spacing.sm
 
     Typography {
-        width: parent.parent.width
+        width: root.width
 
         text: root.notification.appName || "unknown app"
         elide: Text.ElideRight
@@ -36,7 +38,7 @@ Column {
 
     Row {
         spacing: Spacing.md
-        width: parent.parent.width
+        width: root.width
 
         Repeater {
             model: root.notification.actions
