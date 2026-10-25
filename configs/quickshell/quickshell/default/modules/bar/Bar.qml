@@ -7,7 +7,6 @@ import qs.states
 
 PanelWindow {
     id: root
-    property alias screen: root.screen
 
     anchors {
         top: true

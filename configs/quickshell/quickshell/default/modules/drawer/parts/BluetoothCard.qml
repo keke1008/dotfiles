@@ -32,13 +32,7 @@ Card {
                     BluetoothState.toggleEnabled();
                 }
 
-                TextPadding {
-                    square: true
-                    Typography {
-                        fontSize: FontSize.md
-                        text: BluetoothState.enabled ? "󰂯" : "󰂲"
-                    }
-                }
+                glyph: BluetoothState.enabled ? "󰂯" : "󰂲"
             }
         }
 
@@ -46,7 +40,10 @@ Card {
 
         Repeater {
             id: repeater
-            model: BluetoothState.devices
+            model: ScriptModel {
+                values: BluetoothState.devices ?? []
+                objectProp: "address"
+            }
 
             ClickableArea {
                 id: device

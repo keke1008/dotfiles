@@ -12,6 +12,8 @@ Rectangle {
     required property real value
 
     Layout.fillWidth: true
+    implicitHeight: 24
+    color: Colors.background1
     radius: Radius.md
     border.width: 1
     border.color: Colors.border
@@ -30,7 +32,7 @@ Rectangle {
 
         Behavior on width {
             NumberAnimation {
-                duration: 100
+                duration: AnimationDuration.normal
                 easing.type: Easing.InOutQuad
             }
         }

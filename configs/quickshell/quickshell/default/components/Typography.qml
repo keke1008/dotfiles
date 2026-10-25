@@ -5,9 +5,6 @@ import qs.configs
 Text {
     id: root
 
-    property alias text: root.text
-    property alias color: root.color
-    property alias textFormat: root.textFormat
 
     color: Colors.foreground0
     font.family: "monospace"

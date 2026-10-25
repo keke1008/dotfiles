@@ -1,5 +1,4 @@
 import QtQuick
-import QtQuick.Layouts
 
 import qs.components
 import qs.configs
@@ -9,8 +8,8 @@ Card {
     id: root
     width: parent.width
 
-    CpuStateTracker {
-        id: cpuState
+    Tracker {
+        refCounter: CpuState.refCounter
     }
 
     Column {
@@ -32,7 +31,7 @@ Card {
                 anchors.right: parent.right
 
                 Typography {
-                    text: Math.ceil(cpuState.usage * 100) + "%"
+                    text: Math.ceil(CpuState.cpuUsage * 100) + "%"
                 }
             }
         }
@@ -61,7 +60,7 @@ Card {
                 columnSpacing: rowSpacing
 
                 Repeater {
-                    model: cpuState.usages
+                    model: CpuState.cpuUsages
 
                     Rectangle {
                         id: cell
@@ -87,19 +86,11 @@ Card {
                             }
                             radius: Radius.sm
 
-                            color: {
-                                if (modelData.usage < 0.5) {
-                                    return Colors.info;
-                                } else if (modelData.usage < 0.8) {
-                                    return Colors.warning;
-                                } else {
-                                    return Colors.error;
-                                }
-                            }
+                            color: Colors.forUsage(modelData.usage)
 
                             Behavior on height {
                                 NumberAnimation {
-                                    duration: 100
+                                    duration: AnimationDuration.normal
                                     easing.type: Easing.InOutQuad
                                 }
                             }

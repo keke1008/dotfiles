@@ -1,18 +1,21 @@
 import QtQuick
-import QtQuick.Layouts
 
 import qs.components
 import qs.configs
-import qs.states
 
 Column {
+    id: root
+
+    required property var model
+
+    signal dismiss(var notificationId)
+
     spacing: Spacing.md
-    width: parent.width
 
     add: Transition {
         NumberAnimation {
             properties: "x"
-            from: parent.width
+            from: root.width
             duration: AnimationDuration.slow
             easing.type: Easing.InOutQuad
         }
@@ -27,15 +30,14 @@ Column {
     }
 
     Repeater {
-        id: content
-        model: NotificationState.transientNotifications
+        model: root.model
 
         NotificationToast {
             required property var modelData
 
             notification: modelData
             onDismiss: {
-                NotificationState.hideNotification(modelData.id);
+                root.dismiss(modelData.id);
             }
         }
     }

@@ -28,18 +28,20 @@ Singleton {
         return node;
     }
 
+    function __toDto(node, defaultId) {
+        return {
+            id: node.id,
+            name: node.nickname || node.description,
+            volume: node.audio.volume,
+            muted: node.audio.muted,
+            default: node.id === defaultId
+        };
+    }
+
     // { id, name: string, volume: string, muted: boolean, default: boolean }[]
     property var sinks: {
         const defaultSinkId = Pipewire.defaultAudioSink?.id;
-
-        return hardwareNodesTracker.objects.filter(node => node.isSink).map(node => ({
-                    id: node.id,
-                    name: node.nickname || node.description,
-                    type: node.type,
-                    volume: node.audio.volume,
-                    muted: node.audio.muted,
-                    default: node.id === defaultSinkId
-                })).sort((a, b) => a.id - b.id);
+        return hardwareNodesTracker.objects.filter(node => node.isSink).map(node => root.__toDto(node, defaultSinkId)).sort((a, b) => a.id - b.id);
     }
 
     property var defaultSink: {
@@ -56,15 +58,7 @@ Singleton {
     // { id, name: string, volume: string, muted: boolean, default: boolean }[]
     property var sources: {
         const defaultSourceId = Pipewire.defaultAudioSource?.id;
-
-        return hardwareNodesTracker.objects.filter(node => !node.isSink).map(node => ({
-                    id: node.id,
-                    name: node.nickname || node.description,
-                    type: node.type,
-                    volume: node.audio.volume,
-                    muted: node.audio.muted,
-                    default: node.id === defaultSourceId
-                })).sort((a, b) => b.id - a.id);
+        return hardwareNodesTracker.objects.filter(node => !node.isSink).map(node => root.__toDto(node, defaultSourceId)).sort((a, b) => b.id - a.id);
     }
 
     property var defaultSource: {

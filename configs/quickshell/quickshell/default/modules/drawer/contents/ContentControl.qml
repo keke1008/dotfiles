@@ -1,5 +1,4 @@
 import QtQuick
-import QtQuick.Layouts
 
 import qs.configs
 import qs.components
@@ -8,8 +7,7 @@ import qs.states
 Item {
     id: root
 
-    width: parent.width
-    height: childrenRect.height
+    implicitHeight: childrenRect.height
 
     Row {
         spacing: Spacing.sm
@@ -19,13 +17,7 @@ Item {
                 ApplicationState.toggleShowDrawer();
             }
 
-            TextPadding {
-                square: true
-                Typography {
-                    fontSize: FontSize.md
-                    text: ""
-                }
-            }
+            glyph: ""
         }
 
         IconButton {
@@ -34,13 +26,7 @@ Item {
                 ApplicationState.pinDrawer = !ApplicationState.pinDrawer;
             }
 
-            TextPadding {
-                square: true
-                Typography {
-                    fontSize: FontSize.md
-                    text: "󰡎"
-                }
-            }
+            glyph: "󰡎"
         }
     }
 
@@ -76,13 +62,7 @@ Item {
                     ApplicationState.drawerContent = modelData.content;
                 }
 
-                TextPadding {
-                    square: true
-                    Typography {
-                        fontSize: FontSize.md
-                        text: modelData.icon
-                    }
-                }
+                glyph: modelData.icon
             }
         }
     }

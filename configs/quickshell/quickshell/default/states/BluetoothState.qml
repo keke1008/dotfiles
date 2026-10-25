@@ -10,14 +10,6 @@ Singleton {
     property var __adapter: Bluetooth.defaultAdapter
 
     property bool enabled: __adapter?.enabled === true
-    property var adapter: __adapter && ({
-            name: __adapter.name,
-            enabled: __adapter.enabled
-        })
-
-    function __optimisticallyConnected(dev) {
-        return [BluetoothDeviceState.Connecting, BluetoothDeviceState.Connected].includes(dev.state);
-    }
 
     function __stateUpdating(dev) {
         return [BluetoothDeviceState.Connecting, BluetoothDeviceState.Disconnecting].includes(dev.state);
@@ -27,10 +19,7 @@ Singleton {
                 name: dev.name,
                 address: dev.address,
                 battery: dev.batteryAvailable ? dev.battery : undefined,
-                paired: dev.paired,
                 connected: dev.connected,
-                state: BluetoothDeviceState.toString(dev.state),
-                optimisticallyConnected: __optimisticallyConnected(dev),
                 stateUpdating: __stateUpdating(dev)
             }))
 

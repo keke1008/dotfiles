@@ -6,7 +6,18 @@ import qs.configs
 Button {
     id: root
 
-    default property Component icon
+    property string glyph
+    property int fontSize: FontSize.md
+    property real padding: root.fontSize / 2
+
+    default property Component icon: TextPadding {
+        square: true
+        padding: root.padding
+        Typography {
+            text: root.glyph
+            fontSize: root.fontSize
+        }
+    }
     property bool active: false
     property bool disabled: false
 

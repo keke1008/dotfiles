@@ -9,8 +9,8 @@ Card {
     id: root
     width: parent.width
 
-    MemoryStateTracker {
-        id: memoryState
+    Tracker {
+        refCounter: MemoryState.refCounter
     }
 
     Column {
@@ -32,7 +32,7 @@ Card {
                 anchors.right: parent.right
 
                 Typography {
-                    text: `${memoryState.usedGiB.toFixed(2)} / ${memoryState.totalGiB.toFixed(2)} GiB`
+                    text: `${MemoryState.usedGiB.toFixed(2)} / ${MemoryState.totalGiB.toFixed(2)} GiB`
                 }
             }
         }
@@ -47,22 +47,12 @@ Card {
                 spacing: Spacing.lg
 
                 Typography {
-                    text: `${(memoryState.usage * 100).toFixed(1)}%`
+                    text: `${(MemoryState.usage * 100).toFixed(1)}%`
                 }
 
                 Meter {
-                    height: 24
-                    value: memoryState.usage
-                    color: Colors.background1
-                    fillColor: {
-                        if (memoryState.usage < 0.5) {
-                            return Colors.info;
-                        } else if (memoryState.usage < 0.8) {
-                            return Colors.warning;
-                        } else {
-                            return Colors.error;
-                        }
-                    }
+                    value: MemoryState.usage
+                    fillColor: Colors.forUsage(MemoryState.usage)
                 }
             }
         }

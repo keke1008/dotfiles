@@ -1,5 +1,4 @@
 import QtQuick
-import QtQuick.Layouts
 
 import qs.components
 import qs.configs
@@ -26,12 +25,7 @@ Card {
             disabled: !IdleInhibitorState.enabled
             onClicked: IdleInhibitorState.toggleEnabled()
 
-            TextPadding {
-                Typography {
-                    text: IdleInhibitorState.enabled ? "󰈈" : "󰒲"
-                    fontSize: FontSize.md
-                }
-            }
+            glyph: IdleInhibitorState.enabled ? "󰈈" : "󰒲"
         }
     }
 }

@@ -31,27 +31,10 @@ Column {
                 width: parent.width
                 spacing: Spacing.md
 
-                Fallback {
-                    id: iconFallback
-
-                    readonly property real __iconSize: 24
-
-                    width: this.__iconSize
-                    height: this.__iconSize
-
-                    Image {
-                        id: image
-                        width: iconFallback.__iconSize
-                        height: iconFallback.__iconSize
-                        source: root.menuItem.icon
-                        fillMode: Image.PreserveAspectCrop
-
-                        Binding {
-                            target: iconFallback
-                            property: "isError"
-                            value: root.menuItem.icon === "" || image.status === Image.Error
-                        }
-                    }
+                FallbackImage {
+                    width: 24
+                    height: 24
+                    source: root.menuItem.icon
                 }
 
                 TextPadding {

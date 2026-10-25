@@ -6,7 +6,6 @@ import qs.configs
 PhasedIcon {
     id: root
 
-    property alias value: root.value
     property bool charging: false
     property real warningThreshold: 0.2
     property real criticalThreshold: 0.1

@@ -7,7 +7,6 @@ import Quickshell.I3
 Singleton {
     id: root
 
-    readonly property string screenName: props.screenName
     readonly property bool showDrawer: props.showDrawer
     property alias pinDrawer: props.pinDrawer
     property alias focusDrawer: props.focusDrawer

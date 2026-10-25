@@ -1,5 +1,4 @@
 import QtQuick
-import QtQuick.Layouts
 import Quickshell
 
 import qs.components.systemTrayMenu
@@ -14,7 +13,6 @@ Column {
     spacing: Spacing.sm
 
     Repeater {
-        id: rep
         model: entries
 
         Loader {

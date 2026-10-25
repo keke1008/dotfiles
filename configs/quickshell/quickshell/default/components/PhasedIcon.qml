@@ -6,8 +6,6 @@ import qs.configs
 Typography {
     id: root
 
-    property alias fontSize: root.fontSize
-    property alias color: root.color
 
     required property list<string> icons
     required property real value

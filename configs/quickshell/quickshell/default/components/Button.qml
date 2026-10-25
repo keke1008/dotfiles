@@ -17,10 +17,7 @@ ClickableArea {
 
     radius: root.circle ? root.implicitWidth / 2 : Radius.md
     border.color: Colors.border
-    border.width: {
-        const showBorderRole = ["secondary"];
-        return showBorderRole.includes(role) ? 1 : 0;
-    }
+    border.width: role === "secondary" ? 1 : 0
 
     colors: {
         const map = {

@@ -36,19 +36,18 @@ Loader {
             width: parent.width
             height: parent.height
 
-            Column {
-                id: column
+            ColumnLayout {
                 width: parent.width
                 height: parent.height
                 spacing: Spacing.lg
 
                 ContentControl {
-                    id: contentControl
+                    Layout.fillWidth: true
                 }
 
                 Flickable {
-                    width: parent.width
-                    height: column.height - contentControl.height - column.spacing
+                    Layout.fillWidth: true
+                    Layout.fillHeight: true
                     contentHeight: contentLoader.height
                     clip: true
                     boundsBehavior: Flickable.StopAtBounds

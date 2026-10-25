@@ -10,11 +10,8 @@ Singleton {
     readonly property var __battery: UPower.devices.values.find(dev => dev.isLaptopBattery)
 
     readonly property var battery: __battery && {
-        energyCapacityWh: __battery.energyCapacity,
-        energyWh: __battery.energy,
         energyRatio: __battery.percentage,
         energyPercentage: __battery.percentage * 100,
-        state: UPowerDeviceState.toString(__battery.state),
         charging: [UPowerDeviceState.Charging, UPowerDeviceState.PendingCharge].includes(__battery.state)
     }
 

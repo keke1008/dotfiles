@@ -10,6 +10,6 @@ Singleton {
 
     SystemClock {
         id: systemClock
-        precision: SystemClock.Seconds
+        precision: SystemClock.Minutes
     }
 }

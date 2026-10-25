@@ -23,12 +23,11 @@ Singleton {
         }
     }
 
-    // { number: number, monitor: string, focused: bool, empty: bool }[]
+    // { number: number, monitor: string, active: bool, empty: bool }[]
     property var workspaces: {
         const workspaces = I3.workspaces.values.map(w => ({
                     number: w.number,
                     monitor: w.monitor.name,
-                    focused: w.focused,
                     active: w.active,
                     empty: false
                 }));
@@ -40,7 +39,6 @@ Singleton {
             return workspaceMaps.get(workspaceNumber) ?? {
                 number: workspaceNumber,
                 monitor: null,
-                focused: false,
                 active: false,
                 empty: true
             };

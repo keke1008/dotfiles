@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
+import Quickshell
 
 import qs.components
 import qs.configs
@@ -8,9 +9,18 @@ import qs.states
 Card {
     id: root
 
+    required property string title
+    required property var device
+    required property var devices
+    required property string mutedGlyph
+    required property string unmutedGlyph
+    property int maxVolume: 100
+
+    signal selectDevice(var nodeId)
+
     width: parent.width
 
-    readonly property int __volume: Math.round(AudioState.defaultSource.volume * 100)
+    readonly property int __volume: Math.round(root.device.volume * 100)
 
     Column {
         width: parent.width
@@ -22,25 +32,17 @@ Card {
 
             TextPadding {
                 Typography {
-                    text: "Source"
+                    text: root.title
                     fontSize: FontSize.md
                 }
             }
 
             IconButton {
-                Layout.alignment: Qt.AlignVCenter
-                disabled: AudioState.defaultSource.muted
+                disabled: root.device.muted
                 onClicked: {
-                    AudioState.setMute(AudioState.defaultSource.id, !AudioState.defaultSource.muted);
+                    AudioState.setMute(root.device.id, !root.device.muted);
                 }
-
-                TextPadding {
-                    square: true
-                    Typography {
-                        fontSize: FontSize.md
-                        text: AudioState.defaultSource.muted ? "󰍭" : "󰍬"
-                    }
-                }
+                glyph: root.device.muted ? root.mutedGlyph : root.unmutedGlyph
             }
 
             Slider {
@@ -48,20 +50,20 @@ Card {
                 Layout.fillWidth: true
 
                 from: 0
-                to: 100
+                to: root.maxVolume
                 stepSize: 1
                 snapMode: Slider.SnapAlways
                 value: root.__volume
-                disabled: AudioState.defaultSource.muted
+                disabled: root.device.muted
 
                 onMoved: {
-                    AudioState.setVolume(AudioState.defaultSource.id, volumeSlider.value / 100);
+                    AudioState.setVolume(root.device.id, volumeSlider.value / 100);
                 }
             }
 
             TextPadding {
                 Typography {
-                    text: `${`${root.__volume}`.padStart(3, ' ')}%`
+                    text: `${`${root.__volume}`.padStart(`${root.maxVolume}`.length, ' ')}%`
                 }
             }
         }
@@ -70,7 +72,10 @@ Card {
 
         Repeater {
             width: parent.width
-            model: AudioState.sources
+            model: ScriptModel {
+                values: root.devices
+                objectProp: "id"
+            }
 
             ClickableArea {
                 required property var modelData
@@ -79,7 +84,7 @@ Card {
                 height: childrenRect.height
                 radius: Radius.md
                 onClicked: {
-                    AudioState.setDefaultSource(modelData.id);
+                    root.selectDevice(modelData.id);
                 }
 
                 Row {
@@ -90,7 +95,7 @@ Card {
                     TextPadding {
                         square: true
                         Typography {
-                            text: modelData.default ? "" : ""
+                            text: modelData.default ? "" : ""
                             color: Colors.primary
                         }
                     }

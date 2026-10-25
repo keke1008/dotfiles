@@ -42,36 +42,23 @@ Singleton {
                 ];
             }));
 
-            if (__previous !== undefined) {
-                const usages = new Map([...stats.entries()].map(([name, current]) => {
-                    const previous = __previous.get(name);
-                    const totalDiff = current.total - previous.total;
-                    const busyDiff = current.busy - previous.busy;
-                    return [name, Math.min(Math.max(busyDiff / totalDiff, 0), 1)];
-                }));
+            const usages = new Map([...stats.entries()].map(([name, current]) => {
+                const previous = __previous?.get(name);
+                if (previous === undefined) {
+                    return [name, 0];
+                }
+                const totalDiff = current.total - previous.total;
+                const busyDiff = current.busy - previous.busy;
+                return [name, Math.min(Math.max(busyDiff / totalDiff, 0), 1)];
+            }));
 
-                cpuUsage = usages.get("cpu") ?? 0;
-                cpuUsageModel.values = [...usages.entries()].filter(([name]) => name !== "cpu").map(([name, usage]) => ({
-                            name,
-                            usage
-                        }));
-            }
+            cpuUsage = usages.get("cpu") ?? 0;
+            cpuUsageModel.values = [...usages.entries()].filter(([name]) => name !== "cpu").map(([name, usage]) => ({
+                        name,
+                        usage
+                    }));
 
             __previous = stats;
-        }
-    }
-
-    FileView {
-        id: cpuInfoFile
-        path: "/proc/cpuinfo"
-
-        onLoaded: {
-            const lines = cpuInfoFile.text().split("\n");
-            const processorLines = lines.filter(line => line.startsWith("processor"));
-            cpuUsageModel.values = Array(processorLines.length).fill(undefined).map((_, i) => ({
-                        name: `cpu${i}`,
-                        value: 0
-                    }));
         }
     }
 

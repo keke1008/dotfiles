@@ -1,5 +1,4 @@
 import QtQuick
-import QtQuick.Layouts
 
 import qs.components
 import qs.configs
@@ -23,38 +22,9 @@ Column {
         }
     }
 
-    Column {
-        spacing: Spacing.md
+    NotificationList {
         width: parent.width
-
-        add: Transition {
-            NumberAnimation {
-                properties: "x"
-                from: parent.width
-                duration: AnimationDuration.slow
-                easing.type: Easing.InOutQuad
-            }
-        }
-
-        move: Transition {
-            NumberAnimation {
-                property: "y"
-                duration: AnimationDuration.fast
-                easing.type: Easing.Linear
-            }
-        }
-
-        Repeater {
-            model: NotificationState.persistentNotifications
-
-            NotificationToast {
-                required property var modelData
-
-                notification: modelData
-                onDismiss: {
-                    NotificationState.dismissNotification(modelData.id);
-                }
-            }
-        }
+        model: NotificationState.persistentNotifications
+        onDismiss: notificationId => NotificationState.dismissNotification(notificationId)
     }
 }

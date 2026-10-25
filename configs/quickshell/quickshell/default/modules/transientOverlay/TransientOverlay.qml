@@ -1,7 +1,7 @@
 import QtQuick
-import QtQuick.Shapes
 import Quickshell
 
+import qs.components
 import qs.configs
 import qs.states
 
@@ -17,7 +17,7 @@ PanelWindow {
         right: true
     }
     margins.right: ApplicationState.transientOverlayRightMargin
-    implicitWidth: 400
+    implicitWidth: ApplicationState.drawerWidth
     exclusionMode: ExclusionMode.Normal
     mask: Region {
         width: root.width
@@ -38,17 +38,12 @@ PanelWindow {
         bottomLeftRadius: Radius.xl
         color: Colors.background0
 
-        TransientNotifications {
+        NotificationList {
             id: transientNotifications
             width: parent.width - root.__padding * 2
             anchors.centerIn: parent
-        }
-
-        Behavior on implicitHeight {
-            NumberAnimation {
-                duration: AnimationDuration.fast
-                easing.type: Easing.Linear
-            }
+            model: NotificationState.transientNotifications
+            onDismiss: notificationId => NotificationState.hideNotification(notificationId)
         }
     }
 }

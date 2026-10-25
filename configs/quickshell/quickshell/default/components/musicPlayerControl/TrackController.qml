@@ -17,14 +17,9 @@ Row {
         onClicked: {
             MusicPlayerState.skipPrevious(root.player.id);
         }
-        TextPadding {
-            square: true
-            padding: Spacing.md
-            Typography {
-                fontSize: FontSize.lg
-                text: "󰒮"
-            }
-        }
+        glyph: "󰒮"
+        fontSize: FontSize.lg
+        padding: Spacing.md
     }
 
     Button {
@@ -53,13 +48,8 @@ Row {
         onClicked: {
             MusicPlayerState.skipNext(root.player.id);
         }
-        TextPadding {
-            square: true
-            padding: Spacing.md
-            Typography {
-                fontSize: FontSize.lg
-                text: "󰒭"
-            }
-        }
+        glyph: "󰒭"
+        fontSize: FontSize.lg
+        padding: Spacing.md
     }
 }

@@ -10,7 +10,6 @@ Rectangle {
     implicitWidth: childrenRect.width
     implicitHeight: childrenRect.height
 
-    default property alias data: root.data
     property bool active: true
 
     readonly property string state: {

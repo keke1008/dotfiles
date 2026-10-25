@@ -1,7 +1,5 @@
 import QtQuick
-import QtQuick.Layouts
 import Quickshell
-import Quickshell.I3
 
 import qs.components
 import qs.configs
@@ -15,7 +13,10 @@ Row {
     spacing: Spacing.sm
 
     Repeater {
-        model: I3State.workspaces
+        model: ScriptModel {
+            values: I3State.workspaces
+            objectProp: "number"
+        }
 
         IconButton {
             required property var modelData

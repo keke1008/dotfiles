@@ -63,21 +63,14 @@ Loader {
                                     "Balanced": "󰁹",
                                     "Performance": "󰈸"
                                 }
-                                property list<string> profileOptions: Object.keys(profileIcons)
-                                model: profileOptions
+                                model: Object.keys(profileIcons)
 
                                 IconButton {
                                     required property var modelData
                                     active: modelData === PowerState.powerProfile
                                     onClicked: PowerState.setPowerProfile(modelData)
 
-                                    TextPadding {
-                                        square: true
-                                        Typography {
-                                            fontSize: FontSize.md
-                                            text: profileRepeater.profileIcons[modelData]
-                                        }
-                                    }
+                                    glyph: profileRepeater.profileIcons[modelData]
                                 }
                             }
                         }
@@ -99,9 +92,7 @@ Loader {
                     }
 
                     Meter {
-                        height: 24
                         value: PowerState.battery.energyRatio
-                        color: Colors.background1
                         fillColor: {
                             if (PowerState.battery.energyRatio < 0.1) {
                                 return Colors.error;

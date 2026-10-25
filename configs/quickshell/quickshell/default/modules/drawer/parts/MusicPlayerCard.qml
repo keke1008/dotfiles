@@ -1,5 +1,4 @@
 import QtQuick
-import QtQuick.Layouts
 
 import qs.components
 import qs.configs
@@ -8,6 +7,10 @@ import qs.states
 Card {
     width: parent.parent.width
     visible: MusicPlayerState.players.values.length >= 1
+
+    Tracker {
+        refCounter: MusicPlayerState.refCounter
+    }
 
     Column {
         width: parent.width
@@ -36,7 +39,6 @@ Card {
                     Padding {
                         width: parent.width
                         required property var modelData
-                        required property int index
 
                         MusicPlayerControl {
                             width: parent.width

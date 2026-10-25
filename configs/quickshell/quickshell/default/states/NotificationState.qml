@@ -10,39 +10,35 @@ Singleton {
     readonly property ListModel transientNotifications: transientNotificationsModel
     readonly property ListModel persistentNotifications: persistentNotificationsModel
 
+    function __upsert(model, notification) {
+        for (let i = 0; i < model.count; i++) {
+            if (model.get(i).id === notification.id) {
+                model.set(i, notification);
+                return;
+            }
+        }
+        model.insert(0, notification);
+    }
+
+    function __remove(model, notificationId) {
+        for (let i = 0; i < model.count; i++) {
+            if (model.get(i).id === notificationId) {
+                model.remove(i);
+                return;
+            }
+        }
+    }
+
     ListModel {
         id: transientNotificationsModel
 
-        property bool shouldRunCleanuTimer: {
+        property bool shouldRunCleanupTimer: {
             for (let i = 0; i < transientNotificationsModel.count; i++) {
                 if (transientNotificationsModel.get(i).expireAtMs !== Infinity) {
                     return true;
                 }
             }
             return false;
-        }
-
-        function __onNotificationReceived(notification) {
-            for (let i = 0; i < transientNotificationsModel.count; i++) {
-                if (transientNotificationsModel.get(i).id === notification.id) {
-                    transientNotificationsModel.set(i, notification);
-                    return;
-                }
-            }
-            transientNotificationsModel.insert(0, notification);
-        }
-
-        function __onNotificationRemoved(notificationId) {
-            for (let i = 0; i < transientNotificationsModel.count; i++) {
-                if (transientNotificationsModel.get(i).id === notificationId) {
-                    transientNotificationsModel.remove(i);
-                    return;
-                }
-            }
-        }
-
-        function __onHideNotificationRequested(notificationId) {
-            transientNotificationsModel.__onNotificationRemoved(notificationId);
         }
 
         function __onCleanupExpiredNotifications() {
@@ -59,35 +55,12 @@ Singleton {
         id: transientNotificationCleanupTimer
         interval: 1000
         repeat: true
-        running: transientNotificationsModel.shouldRunCleanuTimer
+        running: transientNotificationsModel.shouldRunCleanupTimer
         onTriggered: transientNotificationsModel.__onCleanupExpiredNotifications()
     }
 
     ListModel {
         id: persistentNotificationsModel
-
-        function __onNotificationReceived(notification) {
-            if (notification.transient) {
-                return;
-            }
-
-            for (let i = 0; i < persistentNotificationsModel.count; i++) {
-                if (persistentNotificationsModel.get(i).id === notification.id) {
-                    persistentNotificationsModel.set(i, notification);
-                    return;
-                }
-            }
-            persistentNotificationsModel.insert(0, notification);
-        }
-
-        function __onNotificationRemoved(notificationId) {
-            for (let i = 0; i < persistentNotificationsModel.count; i++) {
-                if (persistentNotificationsModel.get(i).id === notificationId) {
-                    persistentNotificationsModel.remove(i);
-                    return;
-                }
-            }
-        }
     }
 
     NotificationServer {
@@ -102,21 +75,27 @@ Singleton {
         onNotification: function (n) {
             n.tracked = true;
             n.closed.connect(() => {
-                transientNotificationsModel.__onNotificationRemoved(n.id);
-                persistentNotificationsModel.__onNotificationRemoved(n.id);
+                root.__remove(transientNotificationsModel, n.id);
+                root.__remove(persistentNotificationsModel, n.id);
             });
 
             const dto = root.__toDto(n, Date.now());
-            transientNotificationsModel.__onNotificationReceived(dto);
-            persistentNotificationsModel.__onNotificationReceived(dto);
+            root.__upsert(transientNotificationsModel, dto);
+            root.__upsert(persistentNotificationsModel, dto);
         }
     }
 
-    function invokeAction(notificationId, actionIdentifier) {
-        const notifications = notificationServer.trackedNotifications.values;
-        const notification = notifications.find(n => n.id === notificationId);
+    function __findTracked(notificationId) {
+        const notification = notificationServer.trackedNotifications.values.find(n => n.id === notificationId);
         if (notification === undefined) {
             console.warn(`Notification with ID ${notificationId} not found.`);
+        }
+        return notification;
+    }
+
+    function invokeAction(notificationId, actionIdentifier) {
+        const notification = root.__findTracked(notificationId);
+        if (notification === undefined) {
             return;
         }
 
@@ -130,18 +109,11 @@ Singleton {
     }
 
     function hideNotification(notificationId) {
-        transientNotificationsModel.__onHideNotificationRequested(notificationId);
+        root.__remove(transientNotificationsModel, notificationId);
     }
 
     function dismissNotification(notificationId) {
-        const notifications = notificationServer.trackedNotifications.values;
-        const notification = notifications.find(n => n.id === notificationId);
-        if (notification === undefined) {
-            console.warn(`Notification with ID ${notificationId} not found.`);
-            return;
-        }
-
-        notification.dismiss();
+        root.__findTracked(notificationId)?.dismiss();
     }
 
     function clearAllNotifications() {
@@ -173,9 +145,7 @@ Singleton {
             appName: n.appName,
             summary: n.summary,
             body: n.body,
-            urgency: NotificationUrgency.toString(n.urgency),
             expireAtMs: expireAtMs,
-            resident: n.resident,
             actions: n.actions.filter(a => a.identifier !== "default").map(a => root.__toActionDto(n, a)),
             defaultAction: defaultAction
         };

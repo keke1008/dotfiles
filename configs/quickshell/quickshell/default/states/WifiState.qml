@@ -15,8 +15,7 @@ Singleton {
         return __device?.networks.values.map(net => ({
                     name: net.name,
                     state: ConnectionState.toString(net.state),
-                    strength: net.signalStrength,
-                    known: net.known
+                    strength: net.signalStrength
                 })) ?? [];
     }
 

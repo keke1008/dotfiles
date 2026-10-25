@@ -7,6 +7,8 @@ import Quickshell.Services.Mpris
 Singleton {
     id: root
 
+    readonly property RefCounter refCounter: RefCounter {}
+
     readonly property var players: ScriptModel {
         objectProp: "id"
         values: {
@@ -69,10 +71,10 @@ Singleton {
         interval: 1000
         repeat: true
         triggeredOnStart: true
-        running: Mpris.players.values.some(p => p.isPlaying)
+        running: root.refCounter.active && Mpris.players.values.some(p => p.isPlaying)
 
         onTriggered: {
-            Mpris.players.values.forEach(p => p.positionChanged());
+            Mpris.players.values.filter(p => p.isPlaying).forEach(p => p.positionChanged());
         }
     }
 

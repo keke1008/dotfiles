@@ -32,13 +32,7 @@ Card {
                     WifiState.toggleEnabled();
                 }
 
-                TextPadding {
-                    square: true
-                    Typography {
-                        fontSize: FontSize.md
-                        text: WifiState.enabled ? "󰤥" : "󰤯"
-                    }
-                }
+                glyph: WifiState.enabled ? "󰤥" : "󰤯"
             }
         }
 
@@ -46,7 +40,10 @@ Card {
 
         Repeater {
             implicitWidth: parent.width
-            model: WifiState.networks
+            model: ScriptModel {
+                values: WifiState.networks
+                objectProp: "name"
+            }
 
             RowLayout {
                 Layout.fillWidth: true

@@ -46,7 +46,7 @@ Slider {
             width: slider.handleSize
             height: width
             anchors.centerIn: parent
-            radius: 20
+            radius: slider.handleSize / 2
             color: slider.disabled ? Colors.disabled : Colors.primary
         }
     }

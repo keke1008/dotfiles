@@ -45,21 +45,11 @@ Column {
                     width: parent.width
                     spacing: Spacing.md
 
-                    Fallback {
-                        id: iconFallback
-
-                        readonly property real __iconSize: FontSize.sm
-
-                        width: this.__iconSize
-                        height: this.__iconSize
-
-                        Image {
-                            id: image
-                            width: iconFallback.__iconSize
-                            height: iconFallback.__iconSize
-                            source: root.entry.icon
-                            fillMode: Image.PreserveAspectCrop
-                        }
+                    Image {
+                        width: FontSize.sm
+                        height: FontSize.sm
+                        source: root.entry.icon
+                        fillMode: Image.PreserveAspectCrop
                     }
 
                     Typography {

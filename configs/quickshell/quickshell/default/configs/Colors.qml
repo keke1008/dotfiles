@@ -20,4 +20,14 @@ Singleton {
     readonly property color warning: "#E6A15C"
 
     readonly property color border: "#6b7394"
+
+    function forUsage(ratio: real): color {
+        if (ratio < 0.5) {
+            return root.info;
+        } else if (ratio < 0.8) {
+            return root.warning;
+        } else {
+            return root.error;
+        }
+    }
 }
