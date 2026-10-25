@@ -16,7 +16,7 @@ RoundedEffect {
     FallbackImage {
         width: root.__iconSize
         height: root.__iconSize
-        source: root.notification.appIcon
+        source: root.notification.icon
 
         fallback: MaterialSymbolsIcon {
             fontSize: root.__iconSize

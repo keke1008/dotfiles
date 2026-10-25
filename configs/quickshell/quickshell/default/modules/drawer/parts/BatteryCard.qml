@@ -29,27 +29,21 @@ Loader {
                 implicitWidth: 1
                 color: Colors.border
             },
-            Loader {
-                active: PowerState.enablePowerProfile
-                sourceComponent: Row {
-                    spacing: 0
-                    Repeater {
-                        id: profileRepeater
-                        property var profileIcons: {
-                            "PowerSaver": "󰋑",
-                            "Balanced": "󰁹",
-                            "Performance": "󰈸"
-                        }
-                        model: Object.keys(profileIcons)
+            Repeater {
+                id: profileRepeater
+                readonly property var profileIcons: {
+                    "PowerSaver": "󰋑",
+                    "Balanced": "󰁹",
+                    "Performance": "󰈸"
+                }
+                model: PowerState.enablePowerProfile ? Object.keys(profileIcons) : []
 
-                        IconButton {
-                            required property var modelData
-                            selected: modelData === PowerState.powerProfile
-                            onClicked: PowerState.setPowerProfile(modelData)
+                IconButton {
+                    required property var modelData
+                    selected: modelData === PowerState.powerProfile
+                    onClicked: PowerState.setPowerProfile(modelData)
 
-                            glyph: profileRepeater.profileIcons[modelData]
-                        }
-                    }
+                    glyph: profileRepeater.profileIcons[modelData]
                 }
             }
         ]

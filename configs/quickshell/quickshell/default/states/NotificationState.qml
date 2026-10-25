@@ -156,6 +156,14 @@ Singleton {
         };
     }
 
+    // Notifications may send a theme icon name instead of a path or URL.
+    function __iconSource(icon) {
+        if (icon === "" || icon.startsWith("/") || icon.includes("://")) {
+            return icon;
+        }
+        return Quickshell.iconPath(icon, true);
+    }
+
     function __toDto(n, sentAtMs) {
         const TIMEOUT_MS = 5000;
         const expireAtMs = n.urgency === NotificationUrgency.Critical ? Infinity : sentAtMs + TIMEOUT_MS;
@@ -165,7 +173,8 @@ Singleton {
 
         return {
             id: n.id,
-            appIcon: n.appIcon,
+            // The image hint takes priority over the app icon, as in the notification spec.
+            icon: n.image || root.__iconSource(n.appIcon),
             appName: n.appName,
             summary: n.summary,
             body: n.body,
