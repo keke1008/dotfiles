@@ -122,7 +122,7 @@ Card {
                             TextPadding {
                                 horizontalPadding: 0
                                 Typography {
-                                    text: `${modelData.battery * 100}%`
+                                    text: `${Math.round(modelData.battery * 100)}%`
                                 }
                             }
 

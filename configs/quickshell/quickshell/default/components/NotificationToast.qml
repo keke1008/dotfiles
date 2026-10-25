@@ -26,7 +26,7 @@ ClickableArea {
             normal: Colors.background1
         })
     onClicked: {
-        if (root.notification.defaultAction === undefined) {
+        if (!root.notification.defaultAction.valid) {
             root.dismiss(notification.id);
         } else {
             NotificationState.invokeAction(notification.id, notification.defaultAction.identifier);

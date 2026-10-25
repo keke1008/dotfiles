@@ -37,24 +37,35 @@ Loader {
             height: parent.height
 
             Column {
+                id: column
                 width: parent.width
                 height: parent.height
                 spacing: Spacing.lg
 
-                ContentControl {}
+                ContentControl {
+                    id: contentControl
+                }
 
-                Loader {
+                Flickable {
                     width: parent.width
-                    height: parent.height
+                    height: column.height - contentControl.height - column.spacing
+                    contentHeight: contentLoader.height
+                    clip: true
+                    boundsBehavior: Flickable.StopAtBounds
 
-                    sourceComponent: {
-                        const contents = {
-                            connection: connectionContent,
-                            notification: notificationContent,
-                            system: systemContent,
-                            audio: audioContent
-                        };
-                        return contents[ApplicationState.drawerContent];
+                    Loader {
+                        id: contentLoader
+                        width: parent.width
+
+                        sourceComponent: {
+                            const contents = {
+                                connection: connectionContent,
+                                notification: notificationContent,
+                                system: systemContent,
+                                audio: audioContent
+                            };
+                            return contents[ApplicationState.drawerContent];
+                        }
                     }
                 }
 
