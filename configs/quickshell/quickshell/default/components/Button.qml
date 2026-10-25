@@ -1,4 +1,3 @@
-import Quickshell
 import QtQuick
 
 import qs.components
@@ -7,13 +6,13 @@ import qs.configs
 ClickableArea {
     id: root
 
-    default property alias data: content.sourceComponent
+    default property alias content: content.data
     property string role: "primary"
 
     property bool circle: false
 
-    implicitWidth: content.width
-    implicitHeight: content.height
+    implicitWidth: content.implicitWidth
+    implicitHeight: content.implicitHeight
 
     radius: root.circle ? root.implicitWidth / 2 : Radius.md
     border.color: Colors.border
@@ -30,8 +29,10 @@ ClickableArea {
         };
     }
 
-    Loader {
+    Item {
         id: content
         anchors.centerIn: parent
+        implicitWidth: childrenRect.width
+        implicitHeight: childrenRect.height
     }
 }

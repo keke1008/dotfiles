@@ -30,14 +30,17 @@ Row {
             MusicPlayerState.togglePlaying(root.player.id);
         }
         TextPadding {
+            // The play glyph looks off-center to the left, so nudge it optically.
+            readonly property real nudge: root.player.isPlaying ? 0 : 2
+
             square: true
             padding: Spacing.md
+            leftPadding: Spacing.md + nudge
+            rightPadding: Spacing.md - nudge
             Typography {
                 fontSize: FontSize.lg
                 color: Colors.background0
                 text: root.player.isPlaying ? "󰏤" : "󰐊"
-                // The play glyph looks off-center to the left, so nudge it optically.
-                anchors.horizontalCenterOffset: root.player.isPlaying ? 0 : 2
             }
         }
     }

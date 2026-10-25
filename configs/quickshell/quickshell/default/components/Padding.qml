@@ -6,6 +6,7 @@ Item {
     id: root
 
     default property alias data: content.data
+    readonly property alias contentItem: content
 
     property real padding: Spacing.md
     property real horizontalPadding: root.padding
@@ -19,28 +20,17 @@ Item {
     implicitHeight: content.implicitHeight + root.topPadding + root.bottomPadding
 
     Item {
-        width: root.width - root.leftPadding - root.rightPadding
-        height: root.height - root.topPadding - root.bottomPadding
-        anchors {
-            left: parent.left
-            right: parent.right
-            top: parent.top
-            bottom: parent.bottom
+        id: content
 
+        anchors {
+            fill: parent
             leftMargin: root.leftPadding
             rightMargin: root.rightPadding
             topMargin: root.topPadding
             bottomMargin: root.bottomPadding
         }
 
-        Item {
-            id: content
-
-            implicitWidth: childrenRect.width
-            implicitHeight: childrenRect.height
-
-            width: parent.width
-            height: parent.height
-        }
+        implicitWidth: childrenRect.width
+        implicitHeight: childrenRect.height
     }
 }

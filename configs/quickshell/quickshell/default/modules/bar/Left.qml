@@ -22,19 +22,12 @@ Row {
             onClicked: I3State.activateWorkspace(modelData.number)
 
             disabled: modelData.empty
-            active: modelData.monitor === root.monitorName && modelData.active
+            selected: modelData.monitor === root.monitorName && modelData.active
 
-            TextPadding {
-                square: true
-                verticalPadding: 0
-                horizontalPadding: Spacing.sm
-                rightPadding: (index + 1) % 5 === 0 ? Spacing.md : 0
-
-                Typography {
-                    text: modelData.monitor === root.monitorName && modelData.active ? '' : ''
-                    fontSize: FontSize.md
-                }
-            }
+            verticalPadding: 0
+            horizontalPadding: Spacing.sm
+            rightPadding: (index + 1) % 5 === 0 ? Spacing.md : 0
+            glyph: modelData.monitor === root.monitorName && modelData.active ? '' : ''
         }
     }
 

@@ -21,7 +21,7 @@ Item {
         }
 
         IconButton {
-            active: ApplicationState.pinDrawer
+            selected: ApplicationState.pinDrawer
             onClicked: {
                 ApplicationState.pinDrawer = !ApplicationState.pinDrawer;
             }
@@ -57,7 +57,7 @@ Item {
             IconButton {
                 required property var modelData
 
-                active: modelData.content === ApplicationState.drawerContent
+                selected: modelData.content === ApplicationState.drawerContent
                 onClicked: {
                     ApplicationState.drawerContent = modelData.content;
                 }

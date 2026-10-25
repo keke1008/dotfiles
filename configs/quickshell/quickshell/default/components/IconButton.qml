@@ -8,41 +8,29 @@ Button {
 
     property string glyph
     property int fontSize: FontSize.md
-    property real padding: root.fontSize / 2
-
-    default property Component icon: TextPadding {
-        square: true
-        padding: root.padding
-        Typography {
-            text: root.glyph
-            fontSize: root.fontSize
-        }
-    }
-    property bool active: false
+    property bool square: true
+    property bool selected: false
     property bool disabled: false
 
-    property color __textColor: {
-        if (root.active) {
-            return Colors.primary;
-        } else if (root.disabled) {
-            return Colors.disabled;
-        } else {
-            return Colors.foreground0;
-        }
-    }
+    property real padding: root.fontSize / 2
+    property real horizontalPadding: root.padding
+    property real verticalPadding: root.padding
+    property real leftPadding: root.horizontalPadding
+    property real rightPadding: root.horizontalPadding
 
     circle: true
     role: "tertiary"
 
-    Loader {
-        id: loader
+    Typography {
+        text: root.glyph
+        fontSize: root.fontSize
+        color: root.selected ? Colors.primary : root.disabled ? Colors.disabled : Colors.foreground0
+        horizontalAlignment: Text.AlignHCenter
+        verticalAlignment: Text.AlignVCenter
 
-        sourceComponent: root.icon
-
-        Binding {
-            target: loader.item
-            property: "color"
-            value: root.__textColor
-        }
+        width: root.square ? root.fontSize + root.leftPadding + root.rightPadding : implicitWidth
+        height: root.fontSize + root.verticalPadding * 2
+        leftPadding: root.leftPadding
+        rightPadding: root.rightPadding
     }
 }

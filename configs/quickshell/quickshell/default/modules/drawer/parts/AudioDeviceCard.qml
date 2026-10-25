@@ -10,8 +10,7 @@ Card {
 
     required property var device
     required property var devices
-    required property string mutedGlyph
-    required property string unmutedGlyph
+    required property string glyph
     property int maxVolume: 100
 
     signal selectDevice(var nodeId)
@@ -24,7 +23,7 @@ Card {
             onClicked: {
                 AudioState.setMute(root.device.id, !root.device.muted);
             }
-            glyph: root.device.muted ? root.mutedGlyph : root.unmutedGlyph
+            glyph: root.glyph
         },
         Slider {
             id: volumeSlider
@@ -48,42 +47,19 @@ Card {
         }
     ]
 
-    Column {
+    ColumnLayout {
         width: parent.width
         spacing: Spacing.sm
 
         Repeater {
             model: root.devices
 
-            ClickableArea {
+            ListItem {
                 required property var modelData
 
-                width: parent.width
-                height: childrenRect.height
-                radius: Radius.md
-                onClicked: {
-                    root.selectDevice(modelData.id);
-                }
-
-                Row {
-                    width: parent.width
-                    height: childrenRect.height
-                    spacing: Spacing.sm
-
-                    TextPadding {
-                        square: true
-                        Typography {
-                            text: modelData.default ? "" : ""
-                            color: Colors.primary
-                        }
-                    }
-
-                    TextPadding {
-                        Typography {
-                            text: modelData.name
-                        }
-                    }
-                }
+                label: modelData.name
+                selected: modelData.default
+                onClicked: root.selectDevice(modelData.id)
             }
         }
     }

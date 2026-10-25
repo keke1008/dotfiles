@@ -12,14 +12,9 @@ Row {
         disabled: !WifiState.enabled
         onClicked: WifiState.toggleEnabled()
 
-        TextPadding {
-            verticalPadding: 0
-            PhasedIcon {
-                icons: WifiState.enabled ? ["󰤯", "󰤟", "󰤢", "󰤥", "󰤨"] : ["󰤮"]
-                value: WifiState.connectedNetwork?.strength ?? 0
-                fontSize: FontSize.md
-            }
-        }
+        square: false
+        verticalPadding: 0
+        glyph: Icons.wifi
     }
 
     TextPadding {
@@ -36,42 +31,27 @@ Row {
         disabled: !BluetoothState.enabled
         onClicked: BluetoothState.toggleEnabled()
 
-        TextPadding {
-            verticalPadding: 0
-            PhasedIcon {
-                icons: ["󰂲", "󰂯"]
-                value: BluetoothState.enabled + 0
-                fontSize: FontSize.md
-            }
-        }
+        square: false
+        verticalPadding: 0
+        glyph: Icons.bluetooth
     }
 
     IconButton {
         disabled: AudioState.defaultSink === undefined || AudioState.defaultSink.muted
         onClicked: AudioState.setMute(AudioState.defaultSink.id, !AudioState.defaultSink.muted)
 
-        TextPadding {
-            verticalPadding: 0
-            PhasedIcon {
-                icons: ["󰖁", "󰕾"]
-                value: AudioState.defaultSink?.muted ? 0 : AudioState.defaultSink?.volume ?? 0
-                fontSize: FontSize.md
-            }
-        }
+        square: false
+        verticalPadding: 0
+        glyph: Icons.sink
     }
 
     IconButton {
         disabled: AudioState.defaultSource === undefined || AudioState.defaultSource.muted
         onClicked: AudioState.setMute(AudioState.defaultSource.id, !AudioState.defaultSource.muted)
 
-        TextPadding {
-            verticalPadding: 0
-            PhasedIcon {
-                icons: ["󰍭", "󰍬"]
-                value: AudioState.defaultSource?.muted ? 0 : AudioState.defaultSource?.volume ?? 0
-                fontSize: FontSize.md
-            }
-        }
+        square: false
+        verticalPadding: 0
+        glyph: Icons.source
     }
 
     Loader {

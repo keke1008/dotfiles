@@ -44,7 +44,7 @@ Loader {
 
                         IconButton {
                             required property var modelData
-                            active: modelData === PowerState.powerProfile
+                            selected: modelData === PowerState.powerProfile
                             onClicked: PowerState.setPowerProfile(modelData)
 
                             glyph: profileRepeater.profileIcons[modelData]

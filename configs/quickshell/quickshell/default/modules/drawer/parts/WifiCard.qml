@@ -13,60 +13,28 @@ Card {
             WifiState.toggleEnabled();
         }
 
-        glyph: WifiState.enabled ? "󰤥" : "󰤯"
+        glyph: Icons.wifi
     }
 
-    Column {
+    ColumnLayout {
         width: parent.width
         spacing: Spacing.sm
 
         Repeater {
             model: WifiState.networks
 
-            ClickableArea {
+            ListItem {
                 required property var modelData
 
-                width: parent.width
-                radius: Radius.md
+                label: modelData.name
+                selected: modelData.state === "Connected"
+                busy: modelData.stateChanging
                 active: modelData.connectable
-                onClicked: {
-                    WifiState.toggleConnection(modelData.name);
-                }
+                onClicked: WifiState.toggleConnection(modelData.name)
 
-                RowLayout {
-                    width: parent.width
-                    spacing: Spacing.sm
-
-                    TextPadding {
-                        square: true
-                        visible: !modelData.stateChanging
-                        Typography {
-                            text: modelData.state === "Connected" ? "" : ""
-                            color: Colors.primary
-                        }
-                    }
-
-                    TextPadding {
-                        square: true
-                        visible: modelData.stateChanging
-                        ProgressIcon {}
-                    }
-
-                    TextPadding {
-                        Typography {
-                            text: modelData.name
-                            color: modelData.connectable ? Colors.foreground0 : Colors.disabled
-                        }
-                    }
-
-                    Item {
-                        Layout.fillWidth: true
-                    }
-
-                    TextPadding {
-                        Typography {
-                            text: Math.ceil(modelData.strength * 100) + "%"
-                        }
+                TextPadding {
+                    Typography {
+                        text: Math.ceil(modelData.strength * 100) + "%"
                     }
                 }
             }
