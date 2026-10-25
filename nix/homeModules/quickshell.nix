@@ -17,6 +17,7 @@
     home.packages = with pkgs; [
       quickshell
       material-symbols
+      adwaita-icon-theme
     ];
 
     systemd.user.services.quickshell =
@@ -34,6 +35,7 @@
 
         Service = {
           ExecStart = lib.getExe pkgs.quickshell;
+          Environment = [ "QS_ICON_THEME=Adwaita" ];
         };
 
         Install = {
