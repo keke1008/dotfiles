@@ -56,7 +56,7 @@ Card {
                     square: true
                     Typography {
                         text: modelData.state === "Connected" ? "" : ""
-                        color: Color.primary
+                        color: Colors.primary
                     }
                 }
 

@@ -90,7 +90,7 @@ Card {
                         square: true
                         Typography {
                             text: modelData.default ? "" : ""
-                            color: Color.primary
+                            color: Colors.primary
                         }
                     }
 

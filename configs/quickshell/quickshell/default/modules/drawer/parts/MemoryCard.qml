@@ -53,14 +53,14 @@ Card {
                 Meter {
                     height: 24
                     value: memoryState.usage
-                    color: Color.background1
+                    color: Colors.background1
                     fillColor: {
                         if (memoryState.usage < 0.5) {
-                            return Color.info;
+                            return Colors.info;
                         } else if (memoryState.usage < 0.8) {
-                            return Color.warning;
+                            return Colors.warning;
                         } else {
-                            return Color.error;
+                            return Colors.error;
                         }
                     }
                 }

@@ -16,7 +16,7 @@ PanelWindow {
     }
 
     implicitHeight: content.height
-    color: ApplicationState.showDrawer ? Color.background0 : "transparent"
+    color: ApplicationState.showDrawer ? Colors.background0 : "transparent"
 
     Padding {
         id: content

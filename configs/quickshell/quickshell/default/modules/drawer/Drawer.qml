@@ -30,7 +30,7 @@ Loader {
             }
         }
 
-        color: Color.background0
+        color: Colors.background0
 
         Padding {
             width: parent.width

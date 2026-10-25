@@ -43,7 +43,7 @@ Column {
 
                     Typography {
                         text: root.player.trackArtist
-                        color: Color.foreground1
+                        color: Colors.foreground1
                         elide: Text.ElideRight
                     }
                 }

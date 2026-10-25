@@ -21,7 +21,7 @@ Slider {
         width: parent.availableWidth - (slider.focusedHandleSize - slider.handleSize)
         height: Spacing.sm
 
-        color: Color.border
+        color: Colors.border
     }
 
     handle: Rectangle {
@@ -31,14 +31,14 @@ Slider {
         height: slider.focusedHandleSize
         radius: slider.focusedHandleSize / 2
 
-        color: !slider.disabled && (slider.hovered || (slider.activeFocus && [Qt.TabFocusReason, Qt.BacktabFocusReason].includes(slider.focusReason))) ? Color.background2 : "transparent"
+        color: !slider.disabled && (slider.hovered || (slider.activeFocus && [Qt.TabFocusReason, Qt.BacktabFocusReason].includes(slider.focusReason))) ? Colors.background2 : "transparent"
 
         Rectangle {
             width: slider.handleSize
             height: width
             anchors.centerIn: parent
             radius: 20
-            color: slider.disabled ? Color.disabled : Color.primary
+            color: slider.disabled ? Colors.disabled : Colors.primary
         }
     }
 }

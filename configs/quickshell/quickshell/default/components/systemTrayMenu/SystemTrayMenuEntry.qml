@@ -64,7 +64,7 @@ Column {
 
                     Typography {
                         text: root.entry.text
-                        color: root.entry.enabled ? Color.foreground0 : Color.disabled
+                        color: root.entry.enabled ? Colors.foreground0 : Colors.disabled
                     }
 
                     Item {

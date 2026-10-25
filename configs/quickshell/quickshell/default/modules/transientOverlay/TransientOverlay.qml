@@ -36,7 +36,7 @@ PanelWindow {
         width: root.implicitWidth
         height: transientNotifications.height === 0 ? 0 : transientNotifications.height + root.__padding * 2
         bottomLeftRadius: Radius.xl
-        color: Color.background0
+        color: Colors.background0
 
         TransientNotifications {
             id: transientNotifications

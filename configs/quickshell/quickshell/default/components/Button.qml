@@ -16,7 +16,7 @@ ClickableArea {
     implicitHeight: content.height
 
     radius: root.circle ? root.implicitWidth / 2 : Radius.md
-    border.color: Color.border
+    border.color: Colors.border
     border.width: {
         const showBorderRole = ["secondary"];
         return showBorderRole.includes(role) ? 1 : 0;
@@ -24,8 +24,8 @@ ClickableArea {
 
     colors: {
         const map = {
-            primary: Color.primary,
-            secondary: Color.background1,
+            primary: Colors.primary,
+            secondary: Colors.background1,
             tertiary: "transparent"
         };
         return {

@@ -51,7 +51,7 @@ Row {
                 };
                 return map[I3State.mode] ?? I3State.mode;
             }
-            color: Color.primary
+            color: Colors.primary
             fontSize: FontSize.md
         }
     }

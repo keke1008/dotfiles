@@ -30,8 +30,8 @@ Rectangle {
     property var colors: ({})
     color: {
         const fallback = {
-            pressed: Color.background0,
-            hovered: Color.background2,
+            pressed: Colors.background0,
+            hovered: Colors.background2,
             normal: "transparent"
         };
         return root.colors[state] ?? fallback[state];

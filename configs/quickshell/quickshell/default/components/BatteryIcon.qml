@@ -20,13 +20,13 @@ PhasedIcon {
     }
     color: {
         if (charging) {
-            return Color.primary;
+            return Colors.primary;
         } else if (criticalThreshold && value <= criticalThreshold) {
-            return Color.error;
+            return Colors.error;
         } else if (warningThreshold && value <= warningThreshold) {
-            return Color.warning;
+            return Colors.warning;
         } else {
-            return Color.foreground0;
+            return Colors.foreground0;
         }
     }
 }

@@ -42,7 +42,7 @@ Item {
             PhasedIcon {
                 icons: ["󰲜", "󰛳"]
                 value: WiredNetworkState.connectedNetwork !== undefined
-                color: WiredNetworkState.connectedNetwork ? Color.foreground0 : Color.disabled
+                color: WiredNetworkState.connectedNetwork ? Colors.foreground0 : Colors.disabled
                 fontSize: FontSize.md
             }
         }

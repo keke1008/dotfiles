@@ -12,11 +12,11 @@ Button {
 
     property color __textColor: {
         if (root.active) {
-            return Color.primary;
+            return Colors.primary;
         } else if (root.disabled) {
-            return Color.disabled;
+            return Colors.disabled;
         } else {
-            return Color.foreground0;
+            return Colors.foreground0;
         }
     }
 

@@ -11,7 +11,7 @@ Rectangle {
     implicitWidth: container.implicitWidth + padding * 2
     implicitHeight: container.implicitHeight + padding * 2
 
-    color: Color.background1
+    color: Colors.background1
     radius: Radius.md
 
     Item {

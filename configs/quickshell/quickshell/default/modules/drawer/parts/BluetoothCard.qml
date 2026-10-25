@@ -20,7 +20,7 @@ Card {
             TextPadding {
                 Typography {
                     text: "Bluetooth"
-                    color: Color.foreground0
+                    color: Colors.foreground0
                     fontSize: FontSize.md
                 }
             }
@@ -70,7 +70,7 @@ Card {
                             square: true
                             Typography {
                                 text: ""
-                                color: Color.primary
+                                color: Colors.primary
                             }
                         }
                     }

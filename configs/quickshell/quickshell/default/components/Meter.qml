@@ -14,7 +14,7 @@ Rectangle {
     Layout.fillWidth: true
     radius: Radius.md
     border.width: 1
-    border.color: Color.border
+    border.color: Colors.border
 
     Rectangle {
         id: fill

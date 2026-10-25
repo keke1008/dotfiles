@@ -23,7 +23,7 @@ ClickableArea {
 
     radius: 10
     colors: ({
-            normal: Color.background1
+            normal: Colors.background1
         })
     onClicked: {
         if (root.notification.defaultAction === undefined) {

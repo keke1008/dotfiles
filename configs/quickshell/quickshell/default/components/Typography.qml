@@ -9,7 +9,7 @@ Text {
     property alias color: root.color
     property alias textFormat: root.textFormat
 
-    color: Color.foreground0
+    color: Colors.foreground0
     font.family: "monospace"
     textFormat: Text.PlainText
 

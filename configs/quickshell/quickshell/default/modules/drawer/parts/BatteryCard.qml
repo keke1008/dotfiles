@@ -36,7 +36,7 @@ Loader {
                         Typography {
                             text: "󱐋"
                             fontSize: FontSize.md
-                            color: Color.primary
+                            color: Colors.primary
                         }
                     }
 
@@ -48,7 +48,7 @@ Loader {
                         Rectangle {
                             height: parent.height
                             width: 1
-                            color: Color.border
+                            color: Colors.border
                         }
                     }
 
@@ -101,14 +101,14 @@ Loader {
                     Meter {
                         height: 24
                         value: PowerState.battery.energyRatio
-                        color: Color.background1
+                        color: Colors.background1
                         fillColor: {
                             if (PowerState.battery.energyRatio < 0.1) {
-                                return Color.error;
+                                return Colors.error;
                             } else if (PowerState.battery.energyRatio < 0.2) {
-                                return Color.warning;
+                                return Colors.warning;
                             } else {
-                                return Color.info;
+                                return Colors.info;
                             }
                         }
                     }

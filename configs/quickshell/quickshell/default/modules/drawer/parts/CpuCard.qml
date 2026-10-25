@@ -72,10 +72,10 @@ Card {
                         height: grid.cellSize + grid.cellBorderWidth * 2
 
                         border.width: grid.cellBorderWidth
-                        border.color: Color.border
+                        border.color: Colors.border
                         radius: Radius.sm + grid.cellBorderWidth
 
-                        color: Color.background1
+                        color: Colors.background1
 
                         Rectangle {
                             width: grid.cellSize
@@ -89,11 +89,11 @@ Card {
 
                             color: {
                                 if (modelData.usage < 0.5) {
-                                    return Color.info;
+                                    return Colors.info;
                                 } else if (modelData.usage < 0.8) {
-                                    return Color.warning;
+                                    return Colors.warning;
                                 } else {
-                                    return Color.error;
+                                    return Colors.error;
                                 }
                             }
 
