@@ -20,8 +20,17 @@ Slider {
         y: slider.topPadding + slider.availableHeight / 2 - height / 2
         width: parent.availableWidth - (slider.focusedHandleSize - slider.handleSize)
         height: Spacing.sm
+        radius: height / 2
 
-        color: Colors.border
+        color: Colors.background2
+
+        Rectangle {
+            width: slider.visualPosition * parent.width
+            height: parent.height
+            radius: parent.radius
+
+            color: slider.disabled ? Colors.disabled : Colors.primary
+        }
     }
 
     handle: Rectangle {

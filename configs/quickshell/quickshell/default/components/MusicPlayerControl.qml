@@ -11,55 +11,54 @@ Column {
 
     required property var player
 
-    spacing: Spacing.md
+    spacing: Spacing.sm
 
     RowLayout {
         width: parent.width
+        spacing: Spacing.md
 
-        TrackArtImage {}
+        TrackArtImage {
+            Layout.alignment: Qt.AlignTop
+            player: root.player
+        }
 
-        Padding {
-            padding: Spacing.sm
+        ColumnLayout {
             Layout.fillWidth: true
             Layout.alignment: Qt.AlignTop
+            spacing: Spacing.sm
 
-            Column {
-                width: parent.width
+            Typography {
+                Layout.fillWidth: true
+                text: root.player.trackTitle
+                fontSize: FontSize.md
+                bold: true
+                elide: Text.ElideRight
+            }
 
-                TextPadding {
-                    width: parent.width
-                    padding: 0
+            Typography {
+                Layout.fillWidth: true
+                text: root.player.trackArtist
+                color: Colors.foreground1
+                elide: Text.ElideRight
+            }
 
-                    Typography {
-                        text: root.player.trackTitle
-                        fontSize: FontSize.md
-                        elide: Text.ElideRight
-                    }
-                }
-
-                TextPadding {
-                    width: parent.width
-                    padding: 0
-
-                    Typography {
-                        text: root.player.trackArtist
-                        color: Colors.foreground1
-                        elide: Text.ElideRight
-                    }
-                }
-
-                Padding {}
-
-                TrackController {
-                    width: parent.width
-                    player: root.player
-                }
+            Typography {
+                Layout.fillWidth: true
+                visible: text !== ""
+                text: root.player.identity
+                color: Colors.disabled
+                elide: Text.ElideRight
             }
         }
     }
 
     SeekBar {
         width: parent.width
+        player: root.player
+    }
+
+    TrackController {
+        anchors.horizontalCenter: parent.horizontalCenter
         player: root.player
     }
 }

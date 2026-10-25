@@ -2,31 +2,55 @@ import QtQuick
 import QtQuick.Layouts
 
 import qs.components
-import qs.components.musicPlayerControl
 import qs.configs
+import qs.states
 
 RowLayout {
     id: root
+
     required property var player
 
-    Slider {
-        Layout.fillWidth: true
-        disabled: true
+    spacing: Spacing.sm
 
-        from: 0
-        to: root.player.length
-        value: root.player.position
+    Typography {
+        text: MusicPlayerState.formatTime(slider.pressed ? slider.value : root.player.position)
+        color: Colors.foreground1
     }
 
-    TextPadding {
-        Typography {
-            text: {
-                const hour = Math.floor(root.player.position / 3600);
-                const minute = Math.floor(root.player.position / 60) % 60;
-                const second = Math.floor(root.player.position % 60);
-                const fmt = val => val.toString().padStart(2, '0');
-                return `${fmt(hour)}:${fmt(minute)}:${fmt(second)}`;
+    Slider {
+        id: slider
+
+        Layout.fillWidth: true
+        visible: root.player.hasLength
+        disabled: !root.player.canSeek
+
+        from: 0
+        to: root.player.hasLength ? root.player.length : 1
+
+        // Stop following the player while the handle is being dragged.
+        Binding {
+            target: slider
+            property: "value"
+            value: root.player.position
+            when: !slider.pressed
+            restoreMode: Binding.RestoreNone
+        }
+
+        onPressedChanged: {
+            if (!slider.pressed) {
+                MusicPlayerState.setPosition(root.player.id, slider.value);
             }
         }
+    }
+
+    Item {
+        Layout.fillWidth: true
+        visible: !root.player.hasLength
+    }
+
+    Typography {
+        visible: root.player.hasLength
+        text: MusicPlayerState.formatTime(root.player.length)
+        color: Colors.foreground1
     }
 }

@@ -1,20 +1,25 @@
 import QtQuick
-import QtQuick.Layouts
 
 import qs.components
 import qs.configs
 import qs.states
 
 Row {
+    id: root
+
     required property var player
 
+    spacing: Spacing.md
+
     IconButton {
+        anchors.verticalCenter: parent.verticalCenter
+        disabled: !root.player.canGoPrevious
         onClicked: {
-            MusicPlayerState.skipPrevious(player.id);
+            MusicPlayerState.skipPrevious(root.player.id);
         }
         TextPadding {
             square: true
-            padding: Spacing.sm
+            padding: Spacing.md
             Typography {
                 fontSize: FontSize.lg
                 text: "󰒮"
@@ -22,27 +27,35 @@ Row {
         }
     }
 
-    IconButton {
+    Button {
+        anchors.verticalCenter: parent.verticalCenter
+        circle: true
+        role: "primary"
         onClicked: {
-            MusicPlayerState.togglePlaying(player.id);
+            MusicPlayerState.togglePlaying(root.player.id);
         }
         TextPadding {
             square: true
-            padding: Spacing.sm
+            padding: Spacing.md
             Typography {
                 fontSize: FontSize.lg
-                text: player.isPlaying ? "󰏤" : "󰐊"
+                color: Colors.background0
+                text: root.player.isPlaying ? "󰏤" : "󰐊"
+                // The play glyph looks off-center to the left, so nudge it optically.
+                anchors.horizontalCenterOffset: root.player.isPlaying ? 0 : 2
             }
         }
     }
 
     IconButton {
+        anchors.verticalCenter: parent.verticalCenter
+        disabled: !root.player.canGoNext
         onClicked: {
-            MusicPlayerState.skipNext(player.id);
+            MusicPlayerState.skipNext(root.player.id);
         }
         TextPadding {
             square: true
-            padding: Spacing.sm
+            padding: Spacing.md
             Typography {
                 fontSize: FontSize.lg
                 text: "󰒭"
