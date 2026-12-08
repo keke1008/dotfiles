@@ -9,6 +9,8 @@
   pkg-config,
   libxkbcommon,
   llvmPackages,
+  aws-lc,
+  oniguruma,
 }:
 llvmPackages.stdenv.mkDerivation (finalAttrs: {
   pname = "karukan";
@@ -39,5 +41,7 @@ llvmPackages.stdenv.mkDerivation (finalAttrs: {
     fcitx5
     libxkbcommon
     llvmPackages.libclang.lib
+    aws-lc
+    oniguruma
   ];
 })
